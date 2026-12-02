@@ -12,7 +12,7 @@ Modern landing page built with Astro, focused on performance, SEO, accessibility
 
 ## Overview
 
-Tovarlabs Landing is the official public website for Tovarlabs, a software development brand focused on custom web solutions.
+Tovarlabs Landing is the official public website for Tovarlabs, focused on custom software, system integrations, and ongoing technology support for businesses.
 
 The project was built to present the business with a more credible, technically strong online presence while keeping the implementation lean, fast, and easy to maintain. It is also intended to function as a portfolio piece for a frontend engineering profile.
 

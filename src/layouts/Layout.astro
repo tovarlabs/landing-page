@@ -9,7 +9,7 @@ export interface Props {
 
 const {
     title,
-    description = 'Tovarlabs - Creamos páginas web y sistemas web a la medida para empresas que quieren crecer. Desarrollo web profesional, sistemas personalizados y automatización de procesos.',
+    description = 'En Tovarlabs desarrollamos software a medida, integramos sistemas y acompañamos a las empresas en el mantenimiento y evolución de sus soluciones tecnológicas.',
     image = '/logo.png',
 } = Astro.props;
 
@@ -31,7 +31,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         <meta name="description" content={description} />
         <meta
             name="keywords"
-            content="desarrollo web, páginas web, sistemas web, desarrollo a medida, automatización, CRM, software empresarial, diseño web, Monterrey, México"
+            content="desarrollo de software a medida, sistemas empresariales, ERP, CRM, TMS, integración de APIs, automatización de procesos, mantenimiento de sistemas, acompañamiento tecnológico, Monterrey, México"
         />
         <meta name="author" content="Tovarlabs" />
         <meta name="robots" content="index, follow" />
@@ -89,43 +89,39 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
                     "addressCountry": "MX"
                 },
                 "sameAs": ["https://wa.me/528143264788"],
-                "description": "Desarrollo de páginas web profesionales y sistemas web a la medida. Automatización de procesos empresariales y soluciones digitales personalizadas.",
+                "description": "Desarrollo de software a medida, integración de sistemas y acompañamiento tecnológico para el mantenimiento y evolución de soluciones empresariales.",
                 "email": "info@tovarlabs.com",
-                "founder": {
-                    "@type": "Person",
-                    "name": "Tovarlabs Team"
-                },
-                "foundingDate": "2024",
                 "knowsAbout": [
-                    "Web Development",
+                    "Custom Software Development",
+                    "Enterprise Systems",
                     "Custom Software",
-                    "Business Automation",
-                    "CRM Systems",
-                    "Web Design"
+                    "API Integration",
+                    "Business Process Automation",
+                    "System Maintenance"
                 ],
                 "makesOffer": [
                     {
                         "@type": "Offer",
                         "itemOffered": {
                             "@type": "Service",
-                            "name": "Desarrollo de Páginas Web",
-                            "description": "Diseño y desarrollo de sitios web profesionales optimizados para conversión"
+                            "name": "Desarrollo de software a medida",
+                            "description": "Sistemas administrativos y plataformas empresariales adaptadas a procesos específicos"
                         }
                     },
                     {
                         "@type": "Offer",
                         "itemOffered": {
                             "@type": "Service",
-                            "name": "Sistemas Web a Medida",
-                            "description": "Desarrollo de sistemas web personalizados para automatizar procesos empresariales"
+                            "name": "Integraciones y automatización",
+                            "description": "Conexión de sistemas mediante APIs y automatización de procesos"
                         }
                     },
                     {
                         "@type": "Offer",
                         "itemOffered": {
                             "@type": "Service",
-                            "name": "Integración de Sistemas",
-                            "description": "Conectamos tu página web con tus sistemas internos para una operación fluida"
+                            "name": "Acompañamiento tecnológico mensual",
+                            "description": "Mantenimiento, soporte y mejora continua de sistemas existentes"
                         }
                     }
                 ]
