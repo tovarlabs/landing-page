@@ -17,17 +17,11 @@
         </a>
 
         <div class="hidden items-center gap-1 md:flex">
+            <a href="#inicio" class="nav-link" data-section="inicio">Inicio</a>
             <a href="#servicios" data-section="servicios" class="nav-link">Servicios</a>
-            <a href="#planes" data-section="planes" class="nav-link">Planes</a>
-            <a href="#como-trabajamos" data-section="como-trabajamos" class="nav-link"
-                >Cómo trabajamos</a
-            >
-            <a href="#tecnologias" data-section="tecnologias" class="nav-link">Tecnologías</a>
-            <a
-                href="#contacto"
-                class="ml-3 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-[#092019] transition hover:bg-primary-light"
-                >Hablemos</a
-            >
+            <a href="#planes" data-section="planes" class="nav-link nav-link-plans">Planes</a>
+            <a href="#como-trabajamos" data-section="como-trabajamos" class="nav-link">Proceso</a>
+            <a href="#contacto" data-section="contacto" class="nav-link">Contacto</a>
         </div>
 
         <button
@@ -72,16 +66,13 @@
         class="hidden border-t border-white/10 bg-[#0b1725] px-5 pb-5 pt-3 md:hidden"
     >
         <div class="mx-auto max-w-7xl space-y-1">
+            <a href="#inicio" data-section="inicio" class="mobile-nav-link">Inicio</a>
             <a href="#servicios" data-section="servicios" class="mobile-nav-link">Servicios</a>
-            <a href="#planes" data-section="planes" class="mobile-nav-link"
-                >Planes de acompañamiento</a
-            >
+            <a href="#planes" data-section="planes" class="mobile-nav-link">Planes</a>
             <a href="#como-trabajamos" data-section="como-trabajamos" class="mobile-nav-link"
-                >Cómo trabajamos</a
+                >Proceso</a
             >
-            <a href="#tecnologias" data-section="tecnologias" class="mobile-nav-link">Tecnologías</a
-            >
-            <a href="#contacto" class="mobile-nav-link text-primary">Hablemos de tu proyecto</a>
+            <a href="#contacto" data-section="contacto" class="mobile-nav-link">Contacto</a>
         </div>
     </div>
 </nav>
@@ -163,6 +154,11 @@
     .mobile-nav-link.active {
         color: #00ffca;
         background: rgb(0 255 202 / 0.08);
+    }
+
+    .nav-link-plans {
+        color: #00ffca;
+        background: rgb(0 255 202 / 0.06);
     }
 
     .mobile-nav-link {
