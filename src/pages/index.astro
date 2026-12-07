@@ -3,6 +3,10 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
+const whatsappNumber = '524521295826';
+const whatsappUrl = (message: string) =>
+    `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
 const services = [
     {
         number: '01',
@@ -60,10 +64,10 @@ const monthlyPlans = [
             'Corrección de errores',
             'Actualizaciones técnicas y de seguridad',
             'Atención de incidencias',
-            'Revisión periódica del sistema',
+            'Mejoras a módulos existentes',
         ],
         note: 'Las nuevas funcionalidades se cotizan por separado.',
-        featured: false,
+        recommended: false,
         icon: 'M12 8v4l3 2 M21 12a9 9 0 1 1-2.64-6.36 M21 3v6h-6',
     },
     {
@@ -73,34 +77,33 @@ const monthlyPlans = [
         items: [
             'Todo lo incluido en Soporte',
             'Desarrollo de nuevas funcionalidades',
-            'Mejoras a módulos existentes',
             'Optimización de procesos',
+            'Mejoras en la experiencia de usuario',
             'Capacitación de usuarios',
         ],
-        note: 'El trabajo se organiza según tus solicitudes y prioridades.',
-        featured: false,
+        note: '',
+        recommended: false,
         icon: 'M4 19V5m0 14h16M8 15l3-4 3 2 5-7',
     },
     {
         name: 'Socio Tecnológico',
         price: '$25,000',
         description:
-            'Para acompañar tu operación y planear la evolución tecnológica a largo plazo.',
+            'Identificar qué debería mejorar en tu sistema y definir cómo llevarlo a cabo.',
         items: [
             'Todo lo incluido en Crecimiento',
-            'Identificación proactiva de oportunidades',
-            'Propuestas de automatización y mejora',
-            'Planeación y seguimiento de roadmap',
-            'Asesoría técnica y arquitectónica',
-            'Priorización conjunta de iniciativas',
+            'Reunión mensual de planeación y revisión de avances',
+            'Atención prioritaria de solicitudes e incidencias',
+            'Desarrollo de soluciones e integraciones con sistemas externos',
+            'Evaluación y propuestas de mejoras para el funcionamiento del sistema',
         ],
         note: '',
         icon: 'M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.64 5.64l2.12 2.12 M16.24 16.24l2.12 2.12 M18.36 5.64l-2.12 2.12 M7.76 16.24l-2.12 2.12 M9 9h6v6H9z',
-        featured: true,
+        recommended: false,
     },
 ];
 
-const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
+const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL'];
 ---
 
 <Layout
@@ -392,14 +395,7 @@ const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
                 <div class="mt-10 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {
                         monthlyPlans.map((plan) => (
-                            <article
-                                class:list={[
-                                    'flex h-full flex-col rounded-2xl border p-6 sm:p-7',
-                                    plan.featured
-                                        ? 'border-primary/50 bg-[#102235] shadow-xl shadow-primary/10'
-                                        : 'border-white/10 bg-white/[0.04]',
-                                ]}
-                            >
+                            <article class="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-7">
                                 <div class="flex items-start gap-3">
                                     <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                                         <svg
@@ -417,8 +413,15 @@ const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
                                             />
                                         </svg>
                                     </span>
-                                    <div>
-                                        <h3 class="text-xl font-semibold">{plan.name}</h3>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <h3 class="text-xl font-semibold">{plan.name}</h3>
+                                            {plan.recommended && (
+                                                <span class="rounded-full border border-primary/25 bg-primary/[0.08] px-2.5 py-1 text-[11px] font-semibold text-primary">
+                                                    Más elegido
+                                                </span>
+                                            )}
+                                        </div>
                                         <p class="mt-1 text-sm leading-5 text-slate-300">
                                             {plan.description}
                                         </p>
@@ -463,16 +466,16 @@ const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
                                     </p>
                                 )}
                                 <a
-                                    href="#contacto"
+                                    href={whatsappUrl(
+                                        `Hola, me interesa conocer más sobre el plan ${plan.name} de Tovarlabs.`
+                                    )}
+                                    target="_blank"
+                                    rel="noreferrer"
                                     data-plan={plan.name}
-                                    class:list={[
-                                        'plan-contact-link mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary',
-                                        plan.featured
-                                            ? 'bg-primary text-[#092019] hover:bg-primary-light'
-                                            : 'border border-white/20 text-white hover:bg-white/5',
-                                    ]}
+                                    class="plan-contact-link mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/20 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                                    aria-label={`Consultar por WhatsApp sobre el plan ${plan.name}`}
                                 >
-                                    Elegir plan
+                                    Consultar por WhatsApp
                                     <svg
                                         aria-hidden="true"
                                         class="h-4 w-4"
@@ -492,36 +495,188 @@ const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
                         ))
                     }
                 </div>
+            </div>
+        </section>
 
-                <div class="mt-10 grid gap-3 md:grid-cols-3">
+        <section id="preguntas-frecuentes" class="section-anchor bg-[#f7f9fb] py-20 sm:py-24">
+            <div class="mx-auto max-w-4xl px-5 sm:px-8">
+                <div class="mb-9 max-w-2xl">
                     <p
-                        class="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-6 text-slate-300"
+                        class="eyebrow text-sm font-semibold uppercase tracking-[0.17em] text-[#137c69]"
                     >
-                        <strong class="text-white">Soporte:</strong> mantenemos tu sistema funcionando.
+                        Aclaramos tus dudas
                     </p>
-                    <p
-                        class="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-6 text-slate-300"
+                    <h2
+                        class="mt-3 text-3xl font-semibold tracking-tight text-[#12263a] sm:text-4xl"
                     >
-                        <strong class="text-white">Crecimiento:</strong> desarrollamos las mejoras que
-                        tu empresa necesita.
-                    </p>
-                    <p
-                        class="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-6 text-slate-300"
-                    >
-                        <strong class="text-white">Socio Tecnológico:</strong> te acompañamos y proponemos
-                        cómo hacer evolucionar tu tecnología.
+                        Preguntas frecuentes
+                    </h2>
+                    <p class="mt-4 text-lg leading-7 text-slate-600">
+                        Resolvemos algunas dudas sobre nuestros servicios y planes de acompañamiento
+                        tecnológico.
                     </p>
                 </div>
-                <p class="mt-5 text-sm leading-6 text-slate-400">
-                    Los planes se adaptan a las necesidades y condiciones de cada sistema. Los
-                    proyectos mayores, cambios de arquitectura e iniciativas que excedan el alcance
-                    del acompañamiento mensual se evalúan y cotizan por separado. Infraestructura,
-                    licencias y servicios de terceros no están incluidos.
-                </p>
-                <p class="mt-4 text-sm font-medium text-slate-300">
-                    No compras horas de programación: trabajamos con prioridades y alcance definidos
-                    contigo.
-                </p>
+
+                <div class="space-y-3">
+                    <details class="faq-item group rounded-xl border border-slate-200 bg-white">
+                        <summary
+                            class="faq-question flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 font-semibold text-[#12263a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13836c]"
+                        >
+                            <span
+                                >¿Puedo contratar un plan si mi sistema fue desarrollado por otra
+                                persona o empresa?</span
+                            >
+                            <svg
+                                aria-hidden="true"
+                                class="h-5 w-5 shrink-0 text-[#13836c] transition-transform group-open:rotate-45"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.8"
+                                    d="M12 5v14m-7-7h14"></path>
+                            </svg>
+                        </summary>
+                        <div
+                            class="border-t border-slate-100 px-5 py-4 text-sm leading-7 text-slate-600"
+                        >
+                            <p>
+                                Sí. Primero necesitamos conocer el sistema, revisar su tecnología,
+                                estructura y estado actual para evaluar su viabilidad y definir el
+                                alcance del servicio.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item group rounded-xl border border-slate-200 bg-white">
+                        <summary
+                            class="faq-question flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 font-semibold text-[#12263a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13836c]"
+                        >
+                            <span>¿Los planes incluyen nuevas funcionalidades?</span>
+                            <svg
+                                aria-hidden="true"
+                                class="h-5 w-5 shrink-0 text-[#13836c] transition-transform group-open:rotate-45"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.8"
+                                    d="M12 5v14m-7-7h14"></path>
+                            </svg>
+                        </summary>
+                        <div
+                            class="border-t border-slate-100 px-5 py-4 text-sm leading-7 text-slate-600"
+                        >
+                            <p>
+                                Los planes Crecimiento y Socio Tecnológico contemplan el desarrollo
+                                de nuevas funcionalidades de acuerdo con las prioridades y el
+                                alcance acordado. El plan Soporte se enfoca en mantenimiento y
+                                atención técnica; las nuevas funcionalidades se cotizan por
+                                separado.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item group rounded-xl border border-slate-200 bg-white">
+                        <summary
+                            class="faq-question flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 font-semibold text-[#12263a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13836c]"
+                        >
+                            <span
+                                >¿La infraestructura, el hosting y las licencias están incluidos?</span
+                            >
+                            <svg
+                                aria-hidden="true"
+                                class="h-5 w-5 shrink-0 text-[#13836c] transition-transform group-open:rotate-45"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.8"
+                                    d="M12 5v14m-7-7h14"></path>
+                            </svg>
+                        </summary>
+                        <div
+                            class="border-t border-slate-100 px-5 py-4 text-sm leading-7 text-slate-600"
+                        >
+                            <p>
+                                No. Los servicios de infraestructura, hosting, licencias y
+                                proveedores externos se consideran costos independientes, salvo que
+                                se acuerde expresamente lo contrario.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item group rounded-xl border border-slate-200 bg-white">
+                        <summary
+                            class="faq-question flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 font-semibold text-[#12263a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13836c]"
+                        >
+                            <span>¿Cómo se atienden las incidencias?</span>
+                            <svg
+                                aria-hidden="true"
+                                class="h-5 w-5 shrink-0 text-[#13836c] transition-transform group-open:rotate-45"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.8"
+                                    d="M12 5v14m-7-7h14"></path>
+                            </svg>
+                        </summary>
+                        <div
+                            class="border-t border-slate-100 px-5 py-4 text-sm leading-7 text-slate-600"
+                        >
+                            <p>
+                                La atención habitual se realiza de lunes a viernes, de 9:00 a 18:00
+                                horas. Las incidencias críticas se evalúan según su naturaleza y
+                                disponibilidad técnica para determinar la atención correspondiente.
+                                No ofrecemos disponibilidad 24/7 ni garantizamos tiempos de
+                                resolución.
+                            </p>
+                        </div>
+                    </details>
+
+                    <details class="faq-item group rounded-xl border border-slate-200 bg-white">
+                        <summary
+                            class="faq-question flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-4 font-semibold text-[#12263a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13836c]"
+                        >
+                            <span>¿Puedo cambiar de plan?</span>
+                            <svg
+                                aria-hidden="true"
+                                class="h-5 w-5 shrink-0 text-[#13836c] transition-transform group-open:rotate-45"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="1.8"
+                                    d="M12 5v14m-7-7h14"></path>
+                            </svg>
+                        </summary>
+                        <div
+                            class="border-t border-slate-100 px-5 py-4 text-sm leading-7 text-slate-600"
+                        >
+                            <p>
+                                Sí. Podemos revisar las necesidades de tu empresa y ajustar el plan
+                                cuando cambie el alcance de los servicios que necesitas. Las
+                                condiciones del cambio se acuerdan previamente.
+                            </p>
+                        </div>
+                    </details>
+                </div>
             </div>
         </section>
 
@@ -665,7 +820,7 @@ const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
                             >
                         </a>
                         <a
-                            href="https://wa.me/528143264788"
+                            href={`https://wa.me/${whatsappNumber}`}
                             target="_blank"
                             rel="noreferrer"
                             class="flex items-center gap-4 rounded-xl border border-slate-200 p-4 transition hover:border-primary/60"
@@ -687,7 +842,7 @@ const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
                             <span
                                 ><span class="block text-xs text-slate-500">WhatsApp</span><span
                                     class="mt-1 block font-medium text-[#12263a]"
-                                    >+52 81 4326 4788</span
+                                    >Escríbenos por WhatsApp</span
                                 ></span
                             >
                         </a>
@@ -699,9 +854,14 @@ const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
                         Cuéntanos sobre tu proyecto
                     </h3>
                     <p class="mt-2 text-sm leading-6 text-slate-600">
-                        Al enviar, se abrirá WhatsApp con tu mensaje listo para compartir.
+                        Al continuar, WhatsApp se abrirá con tu mensaje preparado. Tendrás que
+                        enviarlo desde WhatsApp para completar el contacto.
                     </p>
-                    <form class="mt-7 space-y-5" id="contact-form">
+                    <form
+                        class="mt-7 space-y-5"
+                        id="contact-form"
+                        data-whatsapp-number={whatsappNumber}
+                    >
                         <input type="hidden" id="selected-plan" name="selected_plan" value="" />
                         <p
                             id="selected-plan-summary"
@@ -764,14 +924,14 @@ const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
                             </label>
                             <select id="need" name="need" required class="contact-field">
                                 <option value="" disabled selected>Selecciona una opción</option>
-                                <option value="Desarrollar un sistema nuevo"
-                                    >Desarrollar un sistema nuevo</option
+                                <option value="Desarrollo de software"
+                                    >Desarrollo de software</option
                                 >
-                                <option value="Mantenimiento de un sistema existente"
-                                    >Mantenimiento de un sistema existente</option
+                                <option value="Mantenimiento y soporte"
+                                    >Mantenimiento y soporte</option
                                 >
-                                <option value="Desarrollo de nuevas funcionalidades"
-                                    >Desarrollo de nuevas funcionalidades</option
+                                <option value="Nuevas funcionalidades"
+                                    >Nuevas funcionalidades</option
                                 >
                                 <option value="Acompañamiento tecnológico mensual"
                                     >Acompañamiento tecnológico mensual</option
@@ -779,6 +939,7 @@ const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
                                 <option value="Integraciones y automatización"
                                     >Integraciones y automatización</option
                                 >
+                                <option value="Otro">Otro</option>
                             </select>
                         </div>
                         <div>
@@ -796,6 +957,23 @@ const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
                                 placeholder="Cuéntanos brevemente sobre tus sistemas o procesos..."
                             ></textarea>
                         </div>
+                        <p
+                            id="form-status"
+                            class="hidden rounded-lg px-4 py-3 text-sm leading-6"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        >
+                        </p>
+                        <a
+                            id="whatsapp-fallback"
+                            href="#"
+                            target="_blank"
+                            rel="noreferrer"
+                            class="hidden text-sm font-semibold text-[#137c69] underline underline-offset-4"
+                        >
+                            Abrir WhatsApp con el mensaje preparado
+                        </a>
                         <button
                             type="submit"
                             class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0b1725] px-5 py-3 font-semibold text-white transition hover:bg-[#17324c] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#147763] sm:w-auto"
@@ -829,6 +1007,25 @@ const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
     const selectedPlanInput = document.getElementById('selected-plan') as HTMLInputElement | null;
     const selectedPlanSummary = document.getElementById('selected-plan-summary');
     const needSelect = document.getElementById('need') as HTMLSelectElement | null;
+    const formStatus = document.getElementById('form-status');
+    const whatsappFallback = document.getElementById(
+        'whatsapp-fallback'
+    ) as HTMLAnchorElement | null;
+
+    const setFormStatus = (message: string, type: 'error' | 'success') => {
+        if (!formStatus) {
+            return;
+        }
+
+        formStatus.textContent = message;
+        formStatus.classList.remove('hidden', 'form-status-error', 'form-status-success');
+        formStatus.classList.add(type === 'error' ? 'form-status-error' : 'form-status-success');
+    };
+
+    const clearFormStatus = () => {
+        formStatus?.classList.add('hidden');
+        whatsappFallback?.classList.add('hidden');
+    };
 
     document.querySelectorAll<HTMLAnchorElement>('.plan-contact-link').forEach((link) => {
         link.addEventListener('click', () => {
@@ -856,6 +1053,20 @@ const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
         }
     });
 
+    form?.addEventListener(
+        'invalid',
+        () => {
+            setFormStatus(
+                'Completa los campos obligatorios y verifica que el correo tenga un formato válido.',
+                'error'
+            );
+        },
+        true
+    );
+
+    form?.addEventListener('input', clearFormStatus);
+    form?.addEventListener('change', clearFormStatus);
+
     form?.addEventListener('submit', (event) => {
         event.preventDefault();
 
@@ -877,10 +1088,36 @@ const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
         }
 
         details.push('', `Mensaje: ${message}`);
-        window.open(
-            `https://wa.me/528143264788?text=${encodeURIComponent(details.join('\n'))}`,
-            '_blank',
-            'noopener,noreferrer'
+        const whatsappNumber = form.dataset.whatsappNumber;
+
+        if (!whatsappNumber) {
+            setFormStatus(
+                'No se pudo preparar el enlace de WhatsApp. Intenta de nuevo o contáctanos directamente.',
+                'error'
+            );
+            return;
+        }
+
+        const whatsappMessage = encodeURIComponent(details.join('\n'));
+        const destination = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+        const whatsappWindow = window.open(destination, '_blank');
+
+        if (!whatsappWindow) {
+            if (whatsappFallback) {
+                whatsappFallback.href = destination;
+                whatsappFallback.classList.remove('hidden');
+            }
+            setFormStatus(
+                'El navegador bloqueó la nueva ventana. Usa el enlace para abrir WhatsApp con tu mensaje.',
+                'error'
+            );
+            return;
+        }
+
+        whatsappWindow.opener = null;
+        setFormStatus(
+            'WhatsApp se abrió con tu mensaje preparado. Revísalo y envíalo desde WhatsApp para completar el contacto.',
+            'success'
         );
         form.reset();
         selectedPlanSummary?.classList.add('hidden');
@@ -939,6 +1176,24 @@ const technologies = ['Laravel', 'Vue', 'PHP', 'TypeScript', 'MySQL', 'Astro'];
     .contact-field:focus {
         border-color: #13836c;
         box-shadow: 0 0 0 3px rgba(19, 131, 108, 0.12);
+    }
+
+    .form-status-error {
+        background: #fef2f2;
+        color: #b91c1c;
+    }
+
+    .form-status-success {
+        background: #ecfdf5;
+        color: #047857;
+    }
+
+    .faq-question::-webkit-details-marker {
+        display: none;
+    }
+
+    .faq-item[open] {
+        border-color: rgb(19 131 108 / 0.35);
     }
 
     @media (prefers-reduced-motion: reduce) {
